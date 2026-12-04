@@ -193,7 +193,6 @@
 .wmap-stop .wmap-ring{ transform-box:fill-box; transform-origin:center; transition:transform .25s ease; }
 .wmap-stop:hover .wmap-ring, .wmap-stop:focus-visible .wmap-ring, .wmap-stop.is-active .wmap-ring{ transform:scale(1.35); }
 
-
 </style>
 </head>
 <body>
@@ -260,7 +259,6 @@
     </div>
   </div>
 </div>
-
 
 <main id="main">
   <header class="hero" id="top">
@@ -478,8 +476,35 @@
     </div>
   </div>
 
-
-
+  <section id="selected-pubs" style="padding-top:44px;">
+    <div class="wrap">
+      <div class="sp-head">
+        <div>
+          <div class="eyebrow">Publications</div>
+          <h2 class="section-title" style="margin-bottom:0;">Selected publications</h2>
+        </div>
+        <a class="sp-all" href="publications.html">All publications &rarr;</a>
+      </div>
+      <div class="sp-grid">
+        <article class="sp-card" style="--c:var(--teal-ink)">
+          <div class="sp-badges"><span class="sp-badge">Published &middot; Mar 2026</span><span class="sp-badge sp-lead">&#9733; First author</span></div>
+          <div class="sp-venue">Molecular Diversity, 30, 6221&ndash;6237</div>
+          <h3>Targeting Als3 adhesin of clinically relevant <em>Candida</em> species using natural carotenoids: an in-silico study</h3>
+          <div class="sp-authors"><strong>Z Abdelaal</strong>, BR Boya, JH Lee, J Lee</div>
+          <blockquote class="sp-quote">Mangicrocin bound Als3 more than twice as tightly as the reference inhibitor rutin &mdash; and kept that edge across five different <em>Candida</em> species.</blockquote>
+          <div class="sp-links"><a href="https://link.springer.com/article/10.1007/s11030-026-11525-2" target="_blank" rel="noopener">Read paper &#8599;</a><a href="publications.html">Abstract &amp; cite</a></div>
+        </article>
+        <article class="sp-card" style="--c:var(--amber-ink)">
+          <div class="sp-badges"><span class="sp-badge">Published &middot; Aug 2026</span><span class="sp-badge sp-oa">Open Access</span></div>
+          <div class="sp-venue">International Journal of Molecular Sciences, 27(17), 7528</div>
+          <h3>Antibiofilm and Anti-Hyphal Activities of Halogenated Benzophenones Against Azole-Resistant <em>Candida albicans</em></h3>
+          <div class="sp-authors">J Jo, <strong>Z Abdelaal</strong>, YG Kim, JH Lee, J Lee</div>
+          <blockquote class="sp-quote">10 &micro;g/mL of decafluorobenzophenone cut biofilm mass to about 1&ndash;2% of control &mdash; and a 36-fold drop in ALS3 expression pointed straight at the mechanism.</blockquote>
+          <div class="sp-links"><a href="https://www.mdpi.com/1422-0067/27/17/7528" target="_blank" rel="noopener">Read paper &#8599;</a><a href="publications.html">Abstract &amp; cite</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section id="highlights" style="padding-top:40px;">
     <div class="wrap">
@@ -530,6 +555,30 @@
       <h2 class="section-title">From target to lead</h2>
       <p class="domain-map-intro">How I move from a protein structure to a ranked, validated shortlist &mdash; select a stage (or just watch) to see the methods behind it.</p>
       <div id="pipelineRoot" class="pl"></div>
+    </div>
+  </section>
+
+  <section id="updates">
+    <div class="wrap">
+      <div class="eyebrow">Updates</div>
+      <div class="timeline">
+        <div class="tl-item" style="--dot-color:var(--sky); --dot-color-ink:var(--sky-ink)">
+          <div class="tl-date">2026</div>
+          <div class="tl-text">Built a dual-engine consensus docking framework (PharmaCoNet + AutoDock Vina) to satisfy a reviewer's validation request on the Als3 consensus-docking manuscript, now under revision.</div>
+        </div>
+        <div class="tl-item" style="--dot-color:var(--amber); --dot-color-ink:var(--amber-ink)">
+          <div class="tl-date">2026</div>
+          <div class="tl-text">Second-author paper published in the <strong>International Journal of Molecular Sciences</strong>, on antibiofilm and anti-hyphal activity against azole-resistant <em>C. albicans</em>.</div>
+        </div>
+        <div class="tl-item" style="--dot-color:var(--teal); --dot-color-ink:var(--teal-ink)">
+          <div class="tl-date">2026</div>
+          <div class="tl-text">First-author paper published in <strong>Molecular Diversity</strong>, screening natural carotenoids against <em>C. albicans</em> Als3 (PDB 4LEB) and identifying <strong>mangicrocin</strong> as a top hit.</div>
+        </div>
+        <div class="tl-item" style="--dot-color:var(--text-dim); --dot-color-ink:var(--text-dim)">
+          <div class="tl-date">2024</div>
+          <div class="tl-text">Began M.Sc. studies in the Department of Chemical Engineering at Yeungnam University, South Korea, funded by the Global Korea Scholarship (GKS).</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -640,30 +689,6 @@
             </div>
             <button class="carousel-nav next" aria-label="Scroll right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="updates">
-    <div class="wrap">
-      <div class="eyebrow">Updates</div>
-      <div class="timeline">
-        <div class="tl-item" style="--dot-color:var(--sky); --dot-color-ink:var(--sky-ink)">
-          <div class="tl-date">2026</div>
-          <div class="tl-text">Built a dual-engine consensus docking framework (PharmaCoNet + AutoDock Vina) to satisfy a reviewer's validation request on the Als3 consensus-docking manuscript, now under revision.</div>
-        </div>
-        <div class="tl-item" style="--dot-color:var(--amber); --dot-color-ink:var(--amber-ink)">
-          <div class="tl-date">2026</div>
-          <div class="tl-text">Second-author paper published in the <strong>International Journal of Molecular Sciences</strong>, on antibiofilm and anti-hyphal activity against azole-resistant <em>C. albicans</em>.</div>
-        </div>
-        <div class="tl-item" style="--dot-color:var(--teal); --dot-color-ink:var(--teal-ink)">
-          <div class="tl-date">2026</div>
-          <div class="tl-text">First-author paper published in <strong>Molecular Diversity</strong>, screening natural carotenoids against <em>C. albicans</em> Als3 (PDB 4LEB) and identifying <strong>mangicrocin</strong> as a top hit.</div>
-        </div>
-        <div class="tl-item" style="--dot-color:var(--text-dim); --dot-color-ink:var(--text-dim)">
-          <div class="tl-date">2024</div>
-          <div class="tl-text">Began M.Sc. studies in the Department of Chemical Engineering at Yeungnam University, South Korea, funded by the Global Korea Scholarship (GKS).</div>
         </div>
       </div>
     </div>

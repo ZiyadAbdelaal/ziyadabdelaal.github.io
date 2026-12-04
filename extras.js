@@ -414,7 +414,51 @@
     });
   }
 
+  /* =====================================================
+     4. RECOGNITION: compact summary + "show details"
+     ===================================================== */
+  function initRecognition() {
+    var sec = $('#about');
+    var cards = $$('.about-card', sec || document);
+    var wrapEl = sec && $('.about-cards', sec);
+    if (!sec || !cards.length || !wrapEl) return;
+
+    var summary = el('div', 'rec-summary');
+    cards.forEach(function (c) {
+      var names = $$('.cc-title', c).map(function (t) { return (t.childNodes[0] ? t.childNodes[0].textContent : t.textContent).trim(); });
+      var tile = el('div', 'rec-tile');
+      tile.style.setProperty('--c', c.style.getPropertyValue('--card-color-ink') || 'var(--teal-ink)');
+      var head = el('div', 'rec-head');
+      head.appendChild(el('h3', null, ($('h3', c) || {}).textContent || ''));
+      head.appendChild(el('span', 'rec-count', String(names.length)));
+      tile.appendChild(head);
+      var ul = el('ul', 'rec-list');
+      names.slice(0, 3).forEach(function (n) { ul.appendChild(el('li', null, n)); });
+      tile.appendChild(ul);
+      if (names.length > 3) tile.appendChild(el('div', 'rec-more', '+ ' + (names.length - 3) + ' more'));
+      summary.appendChild(tile);
+    });
+    var btn = el('button', 'rec-toggle');
+    btn.type = 'button';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'recDetails');
+    btn.textContent = 'Show all details';
+    wrapEl.id = 'recDetails';
+    wrapEl.parentNode.insertBefore(summary, wrapEl);
+    wrapEl.parentNode.insertBefore(btn, wrapEl);
+
+    function setOpen(open) {
+      sec.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Hide details' : 'Show all details';
+      if (open) requestAnimationFrame(function () { window.dispatchEvent(new Event('resize')); });
+    }
+    btn.addEventListener('click', function () { setOpen(!sec.classList.contains('is-open')); });
+    if (location.hash === '#about') setOpen(true);
+  }
+
   initPipeline();
   initPalette();
   initCite();
+  initRecognition();
 })();
