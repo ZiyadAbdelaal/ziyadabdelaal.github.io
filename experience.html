@@ -21,42 +21,64 @@
 
 <style>
 /* Experience: one plain timeline, newest first. Everything visible. */
-.xp{ --res:var(--teal-ink); --edu:var(--violet-ink); --ind:var(--amber-ink); }
-.xp-lede{ color:var(--text-dim); font-size:1.05rem; line-height:1.65; max-width:58ch; margin:0 0 18px; }
-.xp-key{ display:flex; flex-wrap:wrap; gap:6px 22px; margin:0 0 44px; font-size:.86rem; color:var(--text-dim); }
+.xp{ --res:var(--teal-ink); --edu:var(--violet-ink); --ind:var(--amber-ink); --body:color-mix(in srgb, var(--text) 82%, var(--ink)); }
+.xp-lede{ color:var(--body); font-size:1.08rem; line-height:1.65; max-width:58ch; margin:0 0 18px; }
+.xp-key{ display:flex; flex-wrap:wrap; gap:6px 22px; margin:0 0 40px; font-size:.86rem; color:var(--text-dim); }
 .xp-key span::before{ content:""; display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--c); margin-right:8px; }
 
-.yr{ display:grid; grid-template-columns:140px minmax(0,1fr); gap:0 28px; padding-bottom:12px; }
-.yr > h2{
-  position:sticky; top:92px; align-self:start; margin:0;
-  font-family:'Manrope','Inter',sans-serif; font-weight:800; font-size:clamp(1.7rem,3vw,2.3rem); line-height:1.1;
-  color:var(--text-dim); opacity:.75;
-}
-.yr > h2 small{ display:block; font-size:.82rem; font-weight:600; margin-top:6px; color:var(--res); opacity:1; }
+/* how the work got here */
+.route-title{ font-family:'Manrope','Inter',sans-serif; font-size:1.05rem; margin:0 0 14px; color:var(--text); }
+.route{ display:flex; align-items:stretch; margin:0 0 64px; }
+.step{ flex:1 1 0; min-width:0; display:block; padding:14px 16px 16px; border:1px solid var(--line-strong); border-radius:12px; color:inherit; text-decoration:none; background:var(--surface); transition:border-color .2s ease, background .2s ease; }
+.step:hover, .step:focus-visible{ border-color:var(--c); background:color-mix(in srgb, var(--c) 8%, var(--surface)); outline:none; }
+.step small{ display:block; font-size:.78rem; font-weight:700; color:var(--c); margin-bottom:4px; }
+.step b{ display:block; font-family:'Manrope','Inter',sans-serif; font-size:.98rem; line-height:1.3; color:var(--text); margin-bottom:4px; }
+.step span{ display:block; font-size:.84rem; line-height:1.5; color:var(--body); }
+.step.goal{ border:2px dashed var(--c); }
+.arr{ flex:0 0 28px; align-self:center; height:2px; background:var(--line-strong); position:relative; }
+.arr::after{ content:""; position:absolute; right:0; top:-4px; width:8px; height:8px; border-top:2px solid var(--line-strong); border-right:2px solid var(--line-strong); transform:rotate(45deg); }
+
+/* timeline */
+.yr{ display:grid; grid-template-columns:140px minmax(0,1fr); gap:0 28px; padding-bottom:14px; scroll-margin-top:90px; }
+.yr > h2{ position:sticky; top:92px; align-self:start; margin:0; }
+.hex{ position:relative; display:grid; place-items:center; width:96px; height:96px; }
+.hex svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.hex svg *{ fill:none; stroke:var(--text-dim); stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round; }
+.hex svg .in{ stroke-width:2; opacity:.55; }
+.hex b{ position:relative; font-family:'Manrope','Inter',sans-serif; font-weight:800; font-size:1.02rem; color:var(--text); }
+.hex.now svg polygon{ stroke:var(--res); fill:color-mix(in srgb, var(--res) 14%, transparent); }
+.hex.now svg .in{ stroke:var(--res); opacity:.8; }
+.yr > h2 small{ display:block; margin:6px 0 0 6px; font-size:.8rem; font-weight:700; color:var(--res); }
 .yr-body{ border-left:2px solid var(--line-strong); padding-left:30px; }
 
-.job{ position:relative; padding:0 0 34px; max-width:68ch; }
+.job{ position:relative; padding:0 0 36px; max-width:68ch; }
 .job::before{ content:""; position:absolute; left:-39px; top:5px; width:12px; height:12px; border-radius:50%; background:var(--c); box-shadow:0 0 0 4px var(--ink); }
-.job-meta{ font-size:.82rem; color:var(--text-dim); margin:0 0 4px; }
+.job-meta{ font-size:.84rem; color:var(--text-dim); margin:0 0 4px; }
 .job-meta b{ color:var(--c); font-weight:700; margin-right:8px; }
-.job h3{ font-family:'Manrope','Inter',sans-serif; font-size:1.15rem; line-height:1.35; margin:0 0 2px; color:var(--text); }
+.job h3{ font-family:'Manrope','Inter',sans-serif; font-size:1.18rem; line-height:1.35; margin:0 0 2px; color:var(--text); }
 .job-org{ font-size:.92rem; color:var(--text-dim); margin:0 0 8px; }
-.job p{ margin:0; font-size:.96rem; line-height:1.7; color:var(--text-dim); }
+.job p{ margin:0; font-size:1rem; line-height:1.75; color:var(--body); }
+.job p.job-meta, .job p.job-org{ color:var(--text-dim); }
 .job p strong{ color:var(--text); font-weight:600; }
 
 .xp-sec{ margin-top:56px; padding-top:34px; border-top:1px solid var(--line-strong); }
 .xp-sec > h2{ font-family:'Manrope','Inter',sans-serif; font-size:1.5rem; margin:0 0 22px; }
 .cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:30px 44px; }
 .cols h3{ font-size:.95rem; margin:0 0 10px; color:var(--c); }
-.cols ul{ margin:0; padding-left:18px; font-size:.92rem; line-height:1.65; color:var(--text-dim); }
+.cols ul{ margin:0; padding-left:18px; font-size:.95rem; line-height:1.7; color:var(--body); }
 .cols li{ margin-bottom:9px; } .cols li::marker{ color:var(--c); } .cols strong{ color:var(--text); font-weight:600; }
 .skills{ display:grid; grid-template-columns:200px minmax(0,1fr); gap:10px 24px; margin:0; font-size:.95rem; line-height:1.6; }
 .skills dt{ font-weight:600; color:var(--text); }
-.skills dd{ margin:0; color:var(--text-dim); }
+.skills dd{ margin:0; color:var(--body); }
 
 @media (max-width:720px){
   .yr{ grid-template-columns:1fr; }
-  .yr > h2{ position:static; margin-bottom:14px; }
+  .yr > h2{ position:static; margin-bottom:14px; display:flex; align-items:center; gap:10px; }
+  .yr > h2 small{ margin:0; }
+  .hex{ width:80px; height:80px; }
+  .route{ flex-direction:column; }
+  .arr{ flex:0 0 22px; width:2px; height:auto; align-self:center; }
+  .arr::after{ right:auto; top:auto; bottom:0; left:-4px; transform:rotate(135deg); }
   .yr-body{ padding-left:24px; }
   .job::before{ left:-33px; }
   .skills{ grid-template-columns:1fr; gap:2px; }
@@ -96,22 +118,34 @@
   <div class="wrap" style="padding-top:40px;">
     <h1 class="section-title">Experience</h1>
     <p class="xp-lede">Research, study and industry training, newest first. The lab work I do now grew out of the placements further down.</p>
+    <h2 class="route-title">How the work got here</h2>
+    <div class="route">
+      <a class="step" style="--c:var(--ind)" href="#y2021"><small>2021</small><b>Code meets biology</b><span>Python and TensorFlow training at Huawei.</span></a>
+      <i class="arr"></i>
+      <a class="step" style="--c:var(--ind)" href="#y2022"><small>2022</small><b>Lab rigour</b><span>GMP and GLP at Coca-Cola, PCR at AGERI.</span></a>
+      <i class="arr"></i>
+      <a class="step" style="--c:var(--edu)" href="#y2023"><small>2023</small><b>Research of my own</b><span>A thesis, a DIY photobioreactor, and a first-class dual degree.</span></a>
+      <i class="arr"></i>
+      <a class="step" style="--c:var(--res)" href="#y2024"><small>2024</small><b>Docking and DFT</b><span>Computational drug discovery in Korea.</span></a>
+      <i class="arr"></i>
+      <a class="step goal" style="--c:var(--res)" href="#y2024"><small>Now</small><b>Als3 antifungals</b><span>Candidates against <em>C. albicans</em> biofilm.</span></a>
+    </div>
     <div class="xp-key"><span style="--c:var(--res)">Research</span><span style="--c:var(--edu)">Study</span><span style="--c:var(--ind)">Industry</span></div>
-<section class="yr"><h2>2024<small>now</small></h2><div class="yr-body">
+<section class="yr" id="y2024"><h2><span class="hex now"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><line class="in" x1="50" y1="14" x2="81" y2="32"/><line class="in" x1="81" y1="68" x2="50" y2="86"/><line class="in" x1="19" y1="68" x2="19" y2="32"/></svg><b>2024</b></span><small>now</small></h2><div class="yr-body">
 <article class="job" style="--c:var(--res)"><p class="job-meta"><b>Research</b>2024 to now</p><h3>M.Sc. researcher, Computational Medicinal Chemistry</h3><p class="job-org">Yeungnam University, South Korea. Global Korea Scholarship, expected Aug 2027</p><p>Antifungal drug discovery against <em>Candida albicans</em> <strong>Als3</strong> (PDB 4LEB): large-scale library docking, DFT/HOMO&ndash;LUMO analysis, and a <strong>dual-engine consensus framework</strong> pairing PharmaCoNet with AutoDock Vina, with Python RMSD validation of the retained poses.</p></article>
 <article class="job" style="--c:var(--res)"><p class="job-meta"><b>Research</b>Feb 2024 to now</p><h3>Research Assistant and bioinformatics TA</h3><p class="job-org">MSA University, Giza, Egypt</p><p>Experimental design, bioreactor fabrication, prototyping and 3D printing (including Arduino builds). I also mentor students entering scientific competitions and assist teaching bioinformatics.</p></article>
 </div></section>
-<section class="yr"><h2>2023</h2><div class="yr-body">
+<section class="yr" id="y2023"><h2><span class="hex"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><line class="in" x1="50" y1="14" x2="81" y2="32"/><line class="in" x1="81" y1="68" x2="50" y2="86"/><line class="in" x1="19" y1="68" x2="19" y2="32"/></svg><b>2023</b></span></h2><div class="yr-body">
 <article class="job" style="--c:var(--ind)"><p class="job-meta"><b>Industry</b>Jul 2023</p><h3>HSE intern</h3><p class="job-org">El-Wastani Petroleum Company, Egypt</p><p>Applied <strong>OSHA</strong> occupational safety and health standards on an active industrial site.</p></article>
 <article class="job" style="--c:var(--edu)"><p class="job-meta"><b>Study</b>Sep 2019 to Jul 2023</p><h3>BSc Biotechnological Sciences, dual degree</h3><p class="job-org">University of Greenwich and MSA University</p><p>Greenwich award: <strong>3.9 / 4.0, First Class Honours</strong>. MSA award: <strong>3.87 / 4.0, ranked 5th of 200</strong>. Delivered in Egypt and examined to Greenwich standards.</p></article>
 <article class="job" style="--c:var(--res)"><p class="job-meta"><b>Research</b>2023 to now</p><h3>Peer reviewer</h3><p class="job-org">Invited manuscript review, computational drug discovery</p><p>Reviewed an <em>Acinetobacter baumannii</em> docking manuscript, with critiques on pose validation and scoring interpretation.</p></article>
 <article class="job" style="--c:var(--res)"><p class="job-meta"><b>Research</b>2022 to 2023</p><h3>Graduation research projects</h3><p class="job-org">University of Greenwich / MSA University</p><p>A thesis on <em>Bacillus cereus</em> as a biocontrol agent against potato fungi, a paper on a DIY mini-photobioreactor for microalgae, a marine fungi and actinobacteria project, and an ICGEB poster and grant proposal on curcumin for dental caries in children.</p></article>
 </div></section>
-<section class="yr"><h2>2022</h2><div class="yr-body">
+<section class="yr" id="y2022"><h2><span class="hex"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><line class="in" x1="50" y1="14" x2="81" y2="32"/><line class="in" x1="81" y1="68" x2="50" y2="86"/><line class="in" x1="19" y1="68" x2="19" y2="32"/></svg><b>2022</b></span></h2><div class="yr-body">
 <article class="job" style="--c:var(--res)"><p class="job-meta"><b>Research</b>Sep 2022 to Jan 2023</p><h3>Undergraduate Research Assistant</h3><p class="job-org">AGERI, Giza, Egypt</p><p>Media preparation, PCR, and protein banding-pattern analysis to identify microorganisms.</p></article>
 <article class="job" style="--c:var(--ind)"><p class="job-meta"><b>Industry</b>Jul to Sep 2022</p><h3>Quality Department trainee</h3><p class="job-org">Coca-Cola, Egypt</p><p>Applied <strong>GMP and GLP</strong> in production: wrote SOPs, designed a product traceability system, and monitored finished product and water treatment.</p></article>
 </div></section>
-<section class="yr"><h2>2021</h2><div class="yr-body">
+<section class="yr" id="y2021"><h2><span class="hex"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><line class="in" x1="50" y1="14" x2="81" y2="32"/><line class="in" x1="81" y1="68" x2="50" y2="86"/><line class="in" x1="19" y1="68" x2="19" y2="32"/></svg><b>2021</b></span></h2><div class="yr-body">
 <article class="job" style="--c:var(--ind)"><p class="job-meta"><b>Industry</b>Sep 2021</p><h3>Cross-department intern</h3><p class="job-org">Nile Pharmaceutical Company, Egypt</p><p>Training and practical sessions across R&amp;D, quality, production, supply chain and pharmacovigilance.</p></article>
 <article class="job" style="--c:var(--ind)"><p class="job-meta"><b>Industry</b>Aug to Sep 2021</p><h3>R&amp;D intern</h3><p class="job-org">Juhayna Food Industries, Egypt</p><p>Pilot-plant experiments and background research for new product development.</p></article>
 <article class="job" style="--c:var(--ind)"><p class="job-meta"><b>Industry</b>Mar 2021</p><h3>AI for Biotechnology trainee</h3><p class="job-org">Huawei</p><p>Python and TensorFlow training on bringing deep learning into biotechnology, my first step into the computational side of the field.</p></article>
