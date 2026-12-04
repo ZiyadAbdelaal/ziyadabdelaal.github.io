@@ -829,3 +829,10 @@
   .journey-info-title{ font-weight:700; font-size:1.02rem; color:var(--text); }
   .journey-info-date{ font-weight:500; font-size:0.78rem; color:var(--text-dim); margin-left:8px; }
   .journey-info-desc{ margin-top:4px; color:var(--text-dim); font-size:0.92rem; line-height:1.55; max-width:60ch; }
+
+  /* ===== floating background shapes (bg-shapes.js) ===== */
+  #bg-shapes{
+    position:fixed; inset:0; width:100vw; height:100vh;
+    z-index:-1; pointer-events:none; display:block;
+  }
+  @media print{ #bg-shapes{ display:none; } }
