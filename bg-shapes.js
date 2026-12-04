@@ -46,6 +46,7 @@
       color: (Math.random() * COLOR_VARS.length) | 0,
       depth: rand(0.15, 0.6),           // parallax strength on scroll
       filled: Math.random() < 0.3,
+      kek: Math.random() < 0.6,
       lw: rand(1.2, 2.2)
     };
   }
@@ -96,11 +97,28 @@
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
-    var pad = 80;
-    for (var i = 0; i < shapes.length; i++) {
-      var s = shapes[i];
+    var pad = 80, span = h + pad * 2, i, j;
+    for (i = 0; i < shapes.length; i++) {
+      var q = shapes[i];
       // vertical parallax with scroll, wrapped so shapes never run out
-      var py = ((s.y - scrollY * s.depth) % (h + pad * 2) + (h + pad * 2)) % (h + pad * 2) - pad;
+      q.py = ((q.y - scrollY * q.depth) % span + span) % span - pad;
+    }
+    // faint "bonds" between neighbouring shapes
+    var maxD = 175;
+    ctx.lineWidth = 1;
+    for (i = 0; i < shapes.length; i++) {
+      for (j = i + 1; j < shapes.length; j++) {
+        var A = shapes[i], B = shapes[j], ddx = A.x - B.x, ddy = A.py - B.py;
+        var dd = ddx * ddx + ddy * ddy;
+        if (dd < maxD * maxD) {
+          ctx.globalAlpha = alpha * 0.9 * (1 - Math.sqrt(dd) / maxD);
+          ctx.strokeStyle = colors[A.color];
+          ctx.beginPath(); ctx.moveTo(A.x, A.py); ctx.lineTo(B.x, B.py); ctx.stroke();
+        }
+      }
+    }
+    for (i = 0; i < shapes.length; i++) {
+      var s = shapes[i], py = s.py;
       ctx.save();
       ctx.translate(s.x, py);
       ctx.rotate(s.rot);
@@ -117,6 +135,18 @@
         ctx.globalAlpha = alpha;
       }
       if (s.type !== 'dot') ctx.stroke();
+      if (s.type === 'hex' && s.kek && !s.filled) {          // benzene-style inner double bonds
+        var rr = s.size / 2 * 0.66;
+        ctx.beginPath();
+        for (var k = 0; k < 6; k += 2) {
+          var a1 = Math.PI / 3 * k, a2 = Math.PI / 3 * (k + 1);
+          var x1 = Math.cos(a1) * rr, y1 = Math.sin(a1) * rr, x2 = Math.cos(a2) * rr, y2 = Math.sin(a2) * rr;
+          var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+          ctx.moveTo(mx + (x1 - mx) * 0.72, my + (y1 - my) * 0.72);
+          ctx.lineTo(mx + (x2 - mx) * 0.72, my + (y2 - my) * 0.72);
+        }
+        ctx.stroke();
+      }
       ctx.restore();
     }
   }

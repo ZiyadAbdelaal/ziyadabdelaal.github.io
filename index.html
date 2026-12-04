@@ -510,7 +510,7 @@
         <div class="highlights-col">
           <div class="eyebrow">Interconnections</div>
           <h2 class="section-title">Research Domains &amp; Interconnections</h2>
-          <p class="domain-map-intro">Explore how the methods behind the Als3 work connect &mdash; drag nodes to reposition, hover for a description.</p>
+          <p class="domain-map-intro">Explore how the methods behind the Als3 work connect &mdash; drag nodes to reposition, hover or tap one to see how it connects.</p>
           <button class="btn btn-ghost domain-map-reset" id="domainMapReset">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>
             Reset Map View
@@ -521,6 +521,15 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="pipeline">
+    <div class="wrap">
+      <div class="eyebrow">Workflow</div>
+      <h2 class="section-title">From target to lead</h2>
+      <p class="domain-map-intro">How I move from a protein structure to a ranked, validated shortlist &mdash; select a stage (or just watch) to see the methods behind it.</p>
+      <div id="pipelineRoot" class="pl"></div>
     </div>
   </section>
 
@@ -679,6 +688,7 @@
 <script src="domain-map.js"></script>
 <script src="script.js"></script>
 <script src="bg-shapes.js"></script>
+<script src="extras.js"></script>
 
 </body>
 </html>
