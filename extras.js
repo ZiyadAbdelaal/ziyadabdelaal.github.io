@@ -464,7 +464,6 @@
     var main = $('main');
     if (!main || $('header.hero') || $('.id-strip')) return;
     var LINKS = [
-      ['CV', 'assets/Ziyad_Abdelaal_CV.pdf'],
       ['Google Scholar', 'https://scholar.google.com/citations?user=3E9q8EMAAAAJ&hl=en'],
       ['ORCID', 'https://orcid.org/0009-0007-3720-7805'],
       ['ResearchGate', 'https://www.researchgate.net/profile/Ziyad-Abdelaal'],
@@ -507,9 +506,21 @@
     main.insertBefore(strip, main.firstChild);
   }
 
+  /* CV button that stays in the nav on every page */
+  function initNavCv() {
+    if ($('.nav-cv')) return;
+    var anchor = $('.cmdk-hint') || $('#themeToggle');
+    if (!anchor || !anchor.parentNode) return;
+    var a = el('a', 'nav-cv', 'CV');
+    a.href = 'assets/Ziyad_Abdelaal_CV.pdf'; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', 'Open CV (PDF)');
+    anchor.parentNode.insertBefore(a, anchor);
+  }
+
   initIdentity();
   initPipeline();
   initPalette();
+  initNavCv();
   initCite();
   initRecognition();
 })();

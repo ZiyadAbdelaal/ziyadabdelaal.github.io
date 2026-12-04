@@ -1035,20 +1035,20 @@
   .phd-banner-dot::after{ animation:none; display:none; }
 
   .id-strip{ border-bottom:1px solid var(--line); background:color-mix(in srgb, var(--surface) 55%, transparent); }
-  .id-top{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 28px; padding:16px 0 10px; }
-  .id-who{ display:flex; align-items:center; gap:14px; text-decoration:none; color:inherit; min-width:0; }
-  .id-photo{ width:52px; height:52px; border-radius:50%; object-fit:cover; border:2px solid var(--line-strong); flex:none; }
-  .id-text{ display:flex; flex-direction:column; gap:2px; min-width:0; }
-  .id-text strong{ font-family:'Manrope','Inter',sans-serif; font-size:1.08rem; color:var(--text); }
-  .id-text span{ font-size:.84rem; color:var(--text-dim); line-height:1.4; }
-  .id-links{ display:flex; flex-wrap:wrap; gap:4px 16px; font-size:.86rem; font-weight:600; }
+  .id-top{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 32px; padding:22px 0 12px; }
+  .id-who{ display:flex; align-items:center; gap:18px; text-decoration:none; color:inherit; min-width:0; }
+  .id-photo{ width:76px; height:76px; border-radius:50%; object-fit:cover; border:3px solid var(--line-strong); flex:none; }
+  .id-text{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .id-text strong{ font-family:'Manrope','Inter',sans-serif; font-size:1.5rem; letter-spacing:-.01em; line-height:1.15; color:var(--text); }
+  .id-text span{ font-size:.94rem; color:var(--text-dim); line-height:1.45; }
+  .id-links{ display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.92rem; font-weight:600; }
   .id-links a{ color:var(--text); text-decoration:none; border-bottom:1px solid var(--line-strong); padding-bottom:1px; }
   .id-links a:hover, .id-links a:focus-visible{ color:var(--teal-ink); border-color:var(--teal-ink); outline:none; }
-  .id-avail{ display:block; margin:0; padding:0 0 14px; font-size:.84rem; line-height:1.55; color:var(--text-dim); }
+  .id-avail{ display:block; margin:0; padding:2px 0 20px; font-size:.9rem; line-height:1.9; color:var(--text-dim); }
   .id-dot{ display:inline-block; width:7px; height:7px; margin-right:9px; border-radius:50%; background:var(--amber-ink); vertical-align:1px; }
-  .id-avail a{ color:var(--amber-ink); font-weight:700; text-decoration:none; border-bottom:1px solid transparent; }
-  .id-avail a:hover{ border-color:var(--amber-ink); }
-  @media (max-width:640px){ .id-photo{ width:44px; height:44px; } .id-links{ gap:6px 14px; } }
+  .id-avail a{ display:inline-block; margin-left:6px; padding:3px 13px; border:1px solid var(--amber-ink); border-radius:999px; color:var(--amber-ink); font-weight:700; text-decoration:none; transition:background .18s ease; }
+  .id-avail a:hover, .id-avail a:focus-visible{ background:color-mix(in srgb, var(--amber-ink) 14%, transparent); outline:none; }
+  @media (max-width:640px){ .id-photo{ width:60px; height:60px; } .id-text strong{ font-size:1.25rem; } .id-links{ gap:6px 14px; } .id-top{ padding-top:18px; } }
   @media print{ .id-links{ display:none; } }
 
   .hero-facts{ margin:26px 0 0; padding:6px 22px; border:1px solid var(--line); border-radius:var(--radius); background:color-mix(in srgb, var(--surface) 70%, transparent); }
@@ -1057,3 +1057,11 @@
   .hero-facts dt{ font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dim); padding-top:2px; }
   .hero-facts dd{ margin:0; font-size:.92rem; line-height:1.5; color:var(--text); }
   @media (max-width:520px){ .hero-facts > div{ grid-template-columns:1fr; gap:2px; } }
+
+  .nav-cv{
+    display:none; align-items:center; padding:7px 12px; margin-right:8px; border-radius:8px; line-height:1.2;
+    border:1px solid var(--line-strong); color:var(--text-dim); font-size:.78rem; font-weight:600; text-decoration:none;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .nav-cv:hover, .nav-cv:focus-visible{ border-color:var(--teal-ink); color:var(--text); outline:none; }
+  @media (min-width:900px){ .nav-cv{ display:inline-flex; } }
