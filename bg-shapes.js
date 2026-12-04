@@ -192,8 +192,15 @@
   function stop() { running = false; }
 
   window.addEventListener('resize', resize);
+  var heroEl = document.querySelector('.hero');
+  function fadeForHero() {
+    if (!heroEl) return;
+    var hh = Math.max(heroEl.offsetHeight, 1);
+    canvas.style.opacity = String(Math.min(1, 0.3 + 0.7 * (scrollY / (hh * 0.8))));
+  }
   window.addEventListener('scroll', function () {
     scrollY = window.scrollY || 0;
+    fadeForHero();
     if (reduceMotion) draw();
   }, { passive: true });
   window.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
@@ -206,5 +213,6 @@
 
   readColors();
   resize();
+  fadeForHero();
   start();
 })();
