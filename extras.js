@@ -457,70 +457,8 @@
     if (location.hash === '#about') setOpen(true);
   }
 
-  /* =====================================================
-     5. IDENTITY STRIP on inner pages (pages without the home hero)
-     ===================================================== */
-  function initIdentity() {
-    var main = $('main');
-    if (!main || $('header.hero') || $('.id-strip')) return;
-    var LINKS = [
-      ['Google Scholar', 'https://scholar.google.com/citations?user=3E9q8EMAAAAJ&hl=en'],
-      ['ORCID', 'https://orcid.org/0009-0007-3720-7805'],
-      ['ResearchGate', 'https://www.researchgate.net/profile/Ziyad-Abdelaal'],
-      ['GitHub', 'https://github.com/ZiyadAbdelaal'],
-      ['LinkedIn', 'https://www.linkedin.com/in/ziyad-abdelaal'],
-      ['Email', 'mailto:ziyadabdelaal1@gmail.com']
-    ];
-    var strip = el('div', 'id-strip');
-    var wrap = el('div', 'wrap');
-    var top = el('div', 'id-top');
-
-    var who = el('a', 'id-who'); who.href = 'index.html#top';
-    var img = el('img', 'id-photo'); img.src = 'assets/profile.jpg'; img.alt = '';
-    img.addEventListener('error', function () { img.style.display = 'none'; });
-    who.appendChild(img);
-    var txt = el('span', 'id-text');
-    txt.appendChild(el('strong', null, 'Ziyad Abdelaal'));
-    txt.appendChild(el('span', null, 'M.Sc. student \u00b7 Computational medicinal chemistry \u00b7 Yeungnam University'));
-    who.appendChild(txt);
-    top.appendChild(who);
-
-    var links = el('nav', 'id-links'); links.setAttribute('aria-label', 'Profile links');
-    LINKS.forEach(function (l) {
-      var a = el('a', null, l[0]); a.href = l[1];
-      if (/^https?:/.test(l[1]) || /\.pdf$/.test(l[1])) { a.target = '_blank'; a.rel = 'noopener'; }
-      links.appendChild(a);
-    });
-    top.appendChild(links);
-    wrap.appendChild(top);
-
-    var avail = el('p', 'id-avail');
-    avail.appendChild(el('span', 'id-dot'));
-    avail.appendChild(document.createTextNode('Open to PhD positions in computational drug discovery \u00b7 starting Fall 2027 '));
-    var m = el('a', null, 'Email me \u2192');
-    m.href = 'mailto:ziyadabdelaal1@gmail.com?subject=PhD%20opportunity%20%E2%80%94%20computational%20drug%20discovery';
-    avail.appendChild(m);
-    wrap.appendChild(avail);
-
-    strip.appendChild(wrap);
-    main.insertBefore(strip, main.firstChild);
-  }
-
-  /* CV button that stays in the nav on every page */
-  function initNavCv() {
-    if ($('.nav-cv')) return;
-    var anchor = $('.cmdk-hint') || $('#themeToggle');
-    if (!anchor || !anchor.parentNode) return;
-    var a = el('a', 'nav-cv', 'CV');
-    a.href = 'assets/Ziyad_Abdelaal_CV.pdf'; a.target = '_blank'; a.rel = 'noopener';
-    a.setAttribute('aria-label', 'Open CV (PDF)');
-    anchor.parentNode.insertBefore(a, anchor);
-  }
-
-  initIdentity();
   initPipeline();
   initPalette();
-  initNavCv();
   initCite();
   initRecognition();
 })();
