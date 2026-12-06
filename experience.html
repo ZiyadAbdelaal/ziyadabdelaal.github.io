@@ -34,7 +34,7 @@
   margin:0 0 4px; padding-bottom:10px; border-bottom:2px solid var(--line-strong);
 }
 
-.xp-item{ display:grid; grid-template-columns:168px minmax(0,1fr); gap:4px 28px; padding:18px 0; border-bottom:1px solid var(--line); }
+.xp-item{ display:grid; grid-template-columns:200px minmax(0,1fr); gap:4px 28px; padding:18px 0; border-bottom:1px solid var(--line); }
 .xp-item:last-child{ border-bottom:0; }
 .xp-date{ font-size:.86rem; color:var(--text-dim); padding-top:3px; line-height:1.4; }
 .xp-item.is-now .xp-date{ color:var(--teal-ink); font-weight:600; }
@@ -139,6 +139,8 @@
 .xp-card.is-hit{ animation:xpHitCard 1.8s ease; }
 @keyframes xpHitCard{ 0%,35%{ box-shadow:0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent); } 100%{ box-shadow:0 0 0 0 transparent; } }
 
+.xp-flag{ width:24px; height:16px; margin-left:10px; vertical-align:-3px; border-radius:2px; box-shadow:0 0 0 1px var(--line-strong); }
+
 /* recognition */
 .xp-cols > div{ border-top:3px solid var(--violet); padding-top:14px; }
 #recognition{ scroll-margin-top:96px; }
@@ -166,21 +168,22 @@
 @media print{ .xp-tl-scroll{ overflow:visible; } .xp-card{ break-inside:avoid; } }
 
 /* institution logos: sit under the date; initials show until the image file exists */
-.xp-logos{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-.xp-logo{ position:relative; display:grid; place-items:center; flex:none; width:54px; height:54px; border-radius:10px; overflow:hidden;
+.xp-logos{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.xp-logo{ position:relative; display:grid; place-items:center; flex:none; width:78px; height:78px; border-radius:12px; overflow:hidden;
   font:700 .78rem/1 'Manrope','Inter',sans-serif; letter-spacing:.02em; color:var(--ci, var(--text-dim));
   background:color-mix(in srgb, var(--c, var(--text-dim)) 14%, transparent);
   border:1px solid color-mix(in srgb, var(--c, var(--text-dim)) 40%, transparent); }
-.xp-logo.is-wide{ width:114px; }
+.xp-logo.is-wide{ width:156px; }
 .xp-logo:has(img){ border-color:var(--line-strong); }
-.xp-logo img{ position:absolute; inset:0; width:100%; height:100%; box-sizing:border-box; padding:5px; object-fit:contain; background:#fff; }
+.xp-logo img{ position:absolute; inset:0; width:100%; height:100%; box-sizing:border-box; padding:8px; object-fit:contain; background:#fff; }
 .xp-card{ position:relative; }
-.xp-card .xp-logo{ position:absolute; top:14px; right:14px; }
-.xp-card .xp-role, .xp-card .xp-org{ padding-right:64px; }
+.xp-card .xp-logo{ position:absolute; top:14px; right:14px; width:72px; height:72px; }
+.xp-card .xp-role, .xp-card .xp-org{ padding-right:84px; }
 @media (max-width:640px){ .xp-logos{ margin:2px 0 6px; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="flag-eg" viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#CE1126"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#000"/><g fill="#C09300"><circle cx="15" cy="7.4" r="1"/><path d="M13.3 8.5h3.4v3.2c0 1.1-1.7 2-1.7 2s-1.7-.9-1.7-2z"/><path d="M13.2 8.6 10.4 7.7l.7 3.3 2.1.5zM16.8 8.6l2.8-.9-.7 3.3-2.1.5z"/></g></symbol></svg>
 
 <div id="progress"></div>
 <a href="#main" class="skip">Skip to content</a>
@@ -298,35 +301,35 @@
         <div class="xp-cards" data-lane="ind">
           <article class="xp-card" id="xp-wastani">
             <span class="xp-logo" title="El-Wastani Petroleum Company" role="img" aria-label="El-Wastani Petroleum Company logo">EW<img src="assets/el-wastani.png" alt="" onerror="this.remove()"></span>
-            <div class="xp-date">Jul 2023</div>
+            <div class="xp-date">Jul 2023<svg class="xp-flag" role="img" aria-label="Egypt"><title>Egypt</title><use href="#flag-eg"/></svg></div>
             <h3 class="xp-role">El-Wastani Petroleum Company</h3>
             <p class="xp-org">HSE intern</p>
             <p class="xp-text">Applied <strong>OSHA</strong> occupational safety and health standards on an active industrial site.</p>
           </article>
           <article class="xp-card" id="xp-coke">
             <span class="xp-logo" title="Coca-Cola" role="img" aria-label="Coca-Cola logo">CC<img src="assets/coca-cola.png" alt="" onerror="this.remove()"></span>
-            <div class="xp-date">Jul &ndash; Sep 2022</div>
+            <div class="xp-date">Jul &ndash; Sep 2022<svg class="xp-flag" role="img" aria-label="Egypt"><title>Egypt</title><use href="#flag-eg"/></svg></div>
             <h3 class="xp-role">Coca-Cola</h3>
             <p class="xp-org">Quality Department trainee</p>
             <p class="xp-text">Applied <strong>GMP and GLP</strong> in production: wrote SOPs, designed a product traceability system, and monitored finished product and water treatment.</p>
           </article>
           <article class="xp-card" id="xp-nile">
             <span class="xp-logo" title="Nile Pharmaceutical Company" role="img" aria-label="Nile Pharmaceutical Company logo">NP<img src="assets/nile-pharma.png" alt="" onerror="this.remove()"></span>
-            <div class="xp-date">Sep 2021</div>
+            <div class="xp-date">Sep 2021<svg class="xp-flag" role="img" aria-label="Egypt"><title>Egypt</title><use href="#flag-eg"/></svg></div>
             <h3 class="xp-role">Nile Pharmaceutical Company</h3>
             <p class="xp-org">Cross-department intern</p>
             <p class="xp-text">Training and practical sessions across R&amp;D, quality, production, supply chain and pharmacovigilance.</p>
           </article>
           <article class="xp-card" id="xp-juhayna">
             <span class="xp-logo" title="Juhayna Food Industries" role="img" aria-label="Juhayna Food Industries logo">JH<img src="assets/juhayna.png" alt="" onerror="this.remove()"></span>
-            <div class="xp-date">Aug &ndash; Sep 2021</div>
+            <div class="xp-date">Aug &ndash; Sep 2021<svg class="xp-flag" role="img" aria-label="Egypt"><title>Egypt</title><use href="#flag-eg"/></svg></div>
             <h3 class="xp-role">Juhayna Food Industries</h3>
             <p class="xp-org">R&amp;D intern</p>
             <p class="xp-text">Pilot-plant experiments and background research for new product development.</p>
           </article>
           <article class="xp-card" id="xp-huawei">
             <span class="xp-logo" title="Huawei" role="img" aria-label="Huawei logo">HW<img src="assets/huawei.png" alt="" onerror="this.remove()"></span>
-            <div class="xp-date">Mar 2021</div>
+            <div class="xp-date">Mar 2021<svg class="xp-flag" role="img" aria-label="Egypt"><title>Egypt</title><use href="#flag-eg"/></svg></div>
             <h3 class="xp-role">Huawei</h3>
             <p class="xp-org">AI for Biotechnology trainee</p>
             <p class="xp-text">Python and TensorFlow training on using deep learning in biotechnology. My first step into the computational side.</p>
