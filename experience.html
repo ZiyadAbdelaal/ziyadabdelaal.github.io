@@ -178,7 +178,9 @@
 .xp-logo img{ position:absolute; inset:0; width:100%; height:100%; box-sizing:border-box; padding:8px; object-fit:contain; background:#fff; }
 .xp-card{ position:relative; }
 .xp-card .xp-logo{ position:absolute; top:14px; right:14px; width:72px; height:72px; }
+.xp-card .xp-logo.is-wide{ width:132px; }
 .xp-card .xp-role, .xp-card .xp-org{ padding-right:84px; }
+.xp-card:has(.is-wide) .xp-role, .xp-card:has(.is-wide) .xp-org{ padding-right:144px; }
 @media (max-width:640px){ .xp-logos{ margin:2px 0 6px; } }
 </style>
 </head>
@@ -307,7 +309,7 @@
             <p class="xp-text">Applied <strong>OSHA</strong> occupational safety and health standards on an active industrial site.</p>
           </article>
           <article class="xp-card" id="xp-coke">
-            <span class="xp-logo" title="Coca-Cola" role="img" aria-label="Coca-Cola logo">CC<img src="assets/coca-cola.png" alt="" onerror="this.remove()"></span>
+            <span class="xp-logo is-wide" title="Coca-Cola" role="img" aria-label="Coca-Cola logo">CC<img src="assets/coca-cola.png" alt="" onerror="this.remove()"></span>
             <div class="xp-date">Jul &ndash; Sep 2022<svg class="xp-flag" role="img" aria-label="Egypt"><title>Egypt</title><use href="#flag-eg"/></svg></div>
             <h3 class="xp-role">Coca-Cola</h3>
             <p class="xp-org">Quality Department trainee</p>
