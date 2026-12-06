@@ -164,6 +164,20 @@
   .xp-meter{ grid-template-columns:78px minmax(0,1fr) 70px; }
 }
 @media print{ .xp-tl-scroll{ overflow:visible; } .xp-card{ break-inside:avoid; } }
+
+/* institution logos: sit under the date; initials show until the image file exists */
+.xp-logos{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.xp-logo{ position:relative; display:grid; place-items:center; flex:none; width:54px; height:54px; border-radius:10px; overflow:hidden;
+  font:700 .78rem/1 'Manrope','Inter',sans-serif; letter-spacing:.02em; color:var(--ci, var(--text-dim));
+  background:color-mix(in srgb, var(--c, var(--text-dim)) 14%, transparent);
+  border:1px solid color-mix(in srgb, var(--c, var(--text-dim)) 40%, transparent); }
+.xp-logo.is-wide{ width:114px; }
+.xp-logo:has(img){ border-color:var(--line-strong); }
+.xp-logo img{ position:absolute; inset:0; width:100%; height:100%; box-sizing:border-box; padding:5px; object-fit:contain; background:#fff; }
+.xp-card{ position:relative; }
+.xp-card .xp-logo{ position:absolute; top:14px; right:14px; }
+.xp-card .xp-role, .xp-card .xp-org{ padding-right:64px; }
+@media (max-width:640px){ .xp-logos{ margin:2px 0 6px; } }
 </style>
 </head>
 <body>
@@ -217,7 +231,7 @@
       <div class="xp-sec" id="current">
         <h2>Current</h2>
         <article class="xp-item is-now" id="xp-msc" data-lane="edu">
-          <div class="xp-date">2024 &ndash; present</div>
+          <div class="xp-date">2024 &ndash; present<div class="xp-logos"><span class="xp-logo" title="Yeungnam University" role="img" aria-label="Yeungnam University logo">YU<img src="assets/yeungnam.png" alt="" onerror="this.remove()"></span></div></div>
           <div>
             <h3 class="xp-role">M.Sc., Computational Medicinal Chemistry</h3>
             <p class="xp-org">Yeungnam University, South Korea &middot; Global Korea Scholarship &middot; expected Aug 2027</p>
@@ -225,7 +239,7 @@
           </div>
         </article>
         <article class="xp-item is-now" id="xp-msa" data-lane="res">
-          <div class="xp-date">Feb 2024 &ndash; present</div>
+          <div class="xp-date">Feb 2024 &ndash; present<div class="xp-logos"><span class="xp-logo" title="MSA University" role="img" aria-label="MSA University logo">MSA<img src="assets/msa.png" alt="" onerror="this.remove()"></span></div></div>
           <div>
             <h3 class="xp-role">Research Assistant, Teaching Assistant and competition mentor</h3>
             <p class="xp-org">MSA University, Giza, Egypt</p>
@@ -245,7 +259,7 @@
       <div class="xp-sec" id="earlier">
         <h2>Earlier research and education</h2>
         <article class="xp-item" id="xp-bsc" data-lane="edu">
-          <div class="xp-date">Sep 2019 &ndash; Jul 2023</div>
+          <div class="xp-date">Sep 2019 &ndash; Jul 2023<div class="xp-logos"><span class="xp-logo" title="MSA University" role="img" aria-label="MSA University logo">MSA<img src="assets/msa.png" alt="" onerror="this.remove()"></span><span class="xp-logo is-wide" title="University of Greenwich" role="img" aria-label="University of Greenwich logo">UoG<img src="assets/greenwich.png" alt="" onerror="this.remove()"></span></div></div>
           <div>
             <h3 class="xp-role">BSc Biotechnological Sciences (dual degree)</h3>
             <p class="xp-org">MSA University, Egypt &middot; University of Greenwich (UK)</p>
@@ -257,7 +271,7 @@
           </div>
         </article>
         <article class="xp-item" id="xp-grad" data-lane="res">
-          <div class="xp-date">2022 &ndash; 2023</div>
+          <div class="xp-date">2022 &ndash; 2023<div class="xp-logos"><span class="xp-logo is-wide" title="University of Greenwich" role="img" aria-label="University of Greenwich logo">UoG<img src="assets/greenwich.png" alt="" onerror="this.remove()"></span><span class="xp-logo" title="MSA University" role="img" aria-label="MSA University logo">MSA<img src="assets/msa.png" alt="" onerror="this.remove()"></span></div></div>
           <div>
             <h3 class="xp-role">Graduation research projects</h3>
             <p class="xp-org">University of Greenwich / MSA University</p>
@@ -270,7 +284,7 @@
           </div>
         </article>
         <article class="xp-item" id="xp-ageri" data-lane="res">
-          <div class="xp-date">Sep 2022 &ndash; Jan 2023</div>
+          <div class="xp-date">Sep 2022 &ndash; Jan 2023<div class="xp-logos"><span class="xp-logo" title="AGERI" role="img" aria-label="AGERI logo">AG<img src="assets/ageri.png" alt="" onerror="this.remove()"></span></div></div>
           <div>
             <h3 class="xp-role">Undergraduate Research Assistant</h3>
             <p class="xp-org">Agricultural Genetic Engineering Research Institute (AGERI), Giza, Egypt</p>
@@ -283,30 +297,35 @@
         <h2>Industry placements</h2>
         <div class="xp-cards" data-lane="ind">
           <article class="xp-card" id="xp-wastani">
+            <span class="xp-logo" title="El-Wastani Petroleum Company" role="img" aria-label="El-Wastani Petroleum Company logo">EW<img src="assets/el-wastani.png" alt="" onerror="this.remove()"></span>
             <div class="xp-date">Jul 2023</div>
             <h3 class="xp-role">El-Wastani Petroleum Company</h3>
             <p class="xp-org">HSE intern</p>
             <p class="xp-text">Applied <strong>OSHA</strong> occupational safety and health standards on an active industrial site.</p>
           </article>
           <article class="xp-card" id="xp-coke">
+            <span class="xp-logo" title="Coca-Cola" role="img" aria-label="Coca-Cola logo">CC<img src="assets/coca-cola.png" alt="" onerror="this.remove()"></span>
             <div class="xp-date">Jul &ndash; Sep 2022</div>
             <h3 class="xp-role">Coca-Cola</h3>
             <p class="xp-org">Quality Department trainee</p>
             <p class="xp-text">Applied <strong>GMP and GLP</strong> in production: wrote SOPs, designed a product traceability system, and monitored finished product and water treatment.</p>
           </article>
           <article class="xp-card" id="xp-nile">
+            <span class="xp-logo" title="Nile Pharmaceutical Company" role="img" aria-label="Nile Pharmaceutical Company logo">NP<img src="assets/nile-pharma.png" alt="" onerror="this.remove()"></span>
             <div class="xp-date">Sep 2021</div>
             <h3 class="xp-role">Nile Pharmaceutical Company</h3>
             <p class="xp-org">Cross-department intern</p>
             <p class="xp-text">Training and practical sessions across R&amp;D, quality, production, supply chain and pharmacovigilance.</p>
           </article>
           <article class="xp-card" id="xp-juhayna">
+            <span class="xp-logo" title="Juhayna Food Industries" role="img" aria-label="Juhayna Food Industries logo">JH<img src="assets/juhayna.png" alt="" onerror="this.remove()"></span>
             <div class="xp-date">Aug &ndash; Sep 2021</div>
             <h3 class="xp-role">Juhayna Food Industries</h3>
             <p class="xp-org">R&amp;D intern</p>
             <p class="xp-text">Pilot-plant experiments and background research for new product development.</p>
           </article>
           <article class="xp-card" id="xp-huawei">
+            <span class="xp-logo" title="Huawei" role="img" aria-label="Huawei logo">HW<img src="assets/huawei.png" alt="" onerror="this.remove()"></span>
             <div class="xp-date">Mar 2021</div>
             <h3 class="xp-role">Huawei</h3>
             <p class="xp-org">AI for Biotechnology trainee</p>
