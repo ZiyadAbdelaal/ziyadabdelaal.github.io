@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-/* Experience: plain, compact, everything visible. */
+/* Experience: lane colours carry meaning — sky = education, teal = research and teaching, amber = industry, violet = awards. */
 .xp{ --body:color-mix(in srgb, var(--text) 84%, var(--ink)); }
 .xp-intro{ color:var(--body); font-size:1.05rem; line-height:1.7; max-width:64ch; margin:0 0 16px; }
 .xp-jump{ margin:0 0 40px; font-size:.9rem; color:var(--text-dim); }
@@ -70,6 +70,100 @@
   .xp-jump{ line-height:2; }
 }
 @media print{ .xp-jump{ display:none; } .xp-item{ break-inside:avoid; } }
+
+/* lane colours */
+.xp [data-lane="edu"]{ --c:var(--sky); --ci:var(--sky-ink); }
+.xp [data-lane="res"]{ --c:var(--teal); --ci:var(--teal-ink); }
+.xp [data-lane="ind"]{ --c:var(--amber); --ci:var(--amber-ink); }
+.xp [data-lane="mile"]{ --c:var(--violet); --ci:var(--violet-ink); }
+
+/* timeline */
+.xp-tl-scroll{ overflow-x:auto; padding:2px 2px 30px; margin:0 -2px; }
+.xp-tl-chart{ display:flex; min-width:840px; }
+.xp-tl-names{ flex:0 0 118px; }
+.xp-tl-name{ display:flex; align-items:center; padding-right:12px; font-size:.82rem; line-height:1.3; font-weight:600; color:var(--ci, var(--text-dim)); border-top:1px solid var(--line); }
+.xp-tl-name-axis{ height:26px; border-top:0; }
+.xp-tl-plot{ position:relative; flex:1; min-width:0; }
+.xp-tl-axis{ position:relative; height:26px; }
+.xp-tl-axis span{ position:absolute; top:4px; padding-left:6px; font-size:.78rem; color:var(--text-dim); }
+.xp-tl-lane{ position:relative; border-top:1px solid var(--line);
+  background-image:linear-gradient(90deg, var(--line) 0 1px, transparent 1px); background-size:calc(100% / 9) 100%; }
+.xp-tl-bar, .xp-tl-dot{ position:absolute; display:flex; align-items:center; text-decoration:none; transform-origin:left center; }
+.xp-tl-bar{ height:26px; box-sizing:border-box; border-radius:6px; border:1.5px solid var(--c);
+  background:color-mix(in srgb, var(--c) 24%, transparent); color:var(--ci); font-size:.78rem; font-weight:600; white-space:nowrap; }
+.xp-tl-in{ padding:0 9px; overflow:hidden; text-overflow:ellipsis; }
+.xp-tl-bar.is-short{ background:var(--c); min-width:10px; }
+.xp-tl-out{ position:absolute; left:calc(100% + 7px); font-size:.78rem; font-weight:600; color:var(--text-dim); white-space:nowrap; }
+.xp-tl-bar.is-future{ border-style:dashed; border-left-width:0; border-radius:0 6px 6px 0;
+  background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 20%, transparent) 0 5px, transparent 5px 10px); }
+.xp-tl-lane [class*="xp-tl-bar"]:has(+ .is-future){ border-right-width:0; border-radius:6px 0 0 6px; }
+.xp-tl-dot{ width:15px; height:15px; margin-left:-7px; margin-top:-2px; }
+.xp-tl-dot::before{ content:""; position:absolute; left:50%; top:50%; width:11px; height:11px; margin:-5.5px 0 0 -5.5px; background:var(--c); border-radius:2px; transform:rotate(45deg); }
+.xp-tl-dot.is-big::before{ width:15px; height:15px; margin:-7.5px 0 0 -7.5px; }
+.xp-tl-dot .xp-tl-out{ left:calc(100% + 8px); }
+.xp-tl-bar:hover, .xp-tl-bar:focus-visible{ background:color-mix(in srgb, var(--c) 40%, transparent); }
+.xp-tl-bar.is-short:hover, .xp-tl-bar.is-short:focus-visible{ background:var(--c); filter:brightness(1.15); }
+.xp-tl-dot:hover::before, .xp-tl-dot:focus-visible::before{ filter:brightness(1.2); box-shadow:0 0 0 4px color-mix(in srgb, var(--c) 28%, transparent); }
+.xp-tl a:focus-visible{ outline:2px solid var(--text); outline-offset:3px; }
+.xp-tl-today{ position:absolute; top:26px; bottom:0; width:0; border-left:1.5px dashed var(--text-dim); pointer-events:none; }
+.xp-tl-today span{ position:absolute; top:100%; left:0; transform:translateX(-50%); margin-top:6px; font-size:.76rem; color:var(--text-dim); }
+.xp-tl-read{ margin:-14px 0 0; min-height:1.6em; font-size:.9rem; color:var(--text-dim); }
+
+#xpTimeline:not(.is-in) .xp-tl-bar, #xpTimeline:not(.is-in) .xp-tl-dot{ opacity:0; }
+#xpTimeline.is-in:not(.is-static) .xp-tl-bar{ animation:xpGrow .7s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(var(--i) * 55ms); }
+#xpTimeline.is-in:not(.is-static) .xp-tl-dot{ animation:xpFade .5s ease both; animation-delay:calc(var(--i) * 55ms); }
+@keyframes xpGrow{ from{ transform:scaleX(0); opacity:0; } to{ transform:none; opacity:1; } }
+@keyframes xpFade{ from{ opacity:0; } to{ opacity:1; } }
+
+/* entries: coloured rail shows the lane */
+.xp-item{ position:relative; padding-left:20px; scroll-margin-top:96px; }
+.xp-item::before{ content:""; position:absolute; left:0; top:20px; bottom:20px; width:3px; border-radius:2px; background:var(--c, var(--line-strong)); }
+.xp-item.is-now .xp-date{ color:var(--ci, var(--teal-ink)); }
+.xp-item.is-now .xp-date::before{ background:var(--ci, var(--teal-ink)); }
+.xp-item.is-hit{ animation:xpHit 1.8s ease; }
+@keyframes xpHit{ 0%,35%{ background:color-mix(in srgb, var(--c) 16%, transparent); } 100%{ background:transparent; } }
+
+/* degree meters */
+.xp-meters{ display:grid; gap:8px; margin-top:14px; max-width:430px; }
+.xp-meter{ display:grid; grid-template-columns:84px minmax(0,1fr) 76px; align-items:center; gap:12px; font-size:.84rem; color:var(--text-dim); }
+.xp-meter i{ position:relative; height:8px; border-radius:4px; background:var(--line); overflow:hidden; }
+.xp-meter i::after{ content:""; position:absolute; inset:0 auto 0 0; width:var(--v); border-radius:4px; background:var(--c); }
+.xp-meter b{ color:var(--text); font-weight:600; text-align:right; }
+
+/* industry cards */
+.xp-cards{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin-top:18px; }
+.xp-card{ background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--c); border-radius:10px; padding:16px 18px 18px; scroll-margin-top:96px; }
+.xp-card .xp-date{ padding:0; margin-bottom:6px; color:var(--ci); font-weight:600; }
+.xp-card .xp-role{ font-size:1rem; }
+.xp-card .xp-text{ font-size:.9rem; }
+.xp-card.is-hit{ animation:xpHitCard 1.8s ease; }
+@keyframes xpHitCard{ 0%,35%{ box-shadow:0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent); } 100%{ box-shadow:0 0 0 0 transparent; } }
+
+/* recognition */
+.xp-cols > div{ border-top:3px solid var(--violet); padding-top:14px; }
+#recognition{ scroll-margin-top:96px; }
+
+/* skills as grouped chips */
+.xp-chipgroups{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:26px 34px; margin-top:20px; }
+.xp-chipgroup h3{ display:flex; align-items:center; gap:9px; margin:0 0 10px; font-size:.95rem; color:var(--ci, var(--text)); }
+.xp-chipgroup h3::before{ content:""; width:9px; height:9px; border-radius:3px; background:var(--c); }
+.xp-chips{ display:flex; flex-wrap:wrap; gap:7px; margin:0; padding:0; list-style:none; }
+.xp-chips li{ padding:3px 11px; border-radius:999px; font-size:.85rem; line-height:1.5; color:var(--text);
+  border:1px solid color-mix(in srgb, var(--c) 50%, transparent); background:color-mix(in srgb, var(--c) 11%, transparent); }
+.xp-chipgroup[data-tone="neutral"]{ --c:var(--text-dim); --ci:var(--text); }
+.xp-chipgroup[data-tone="dock"]{ --c:var(--teal); --ci:var(--teal-ink); }
+.xp-chipgroup[data-tone="qc"]{ --c:var(--violet); --ci:var(--violet-ink); }
+.xp-chipgroup[data-tone="code"]{ --c:var(--sky); --ci:var(--sky-ink); }
+.xp-chipgroup[data-tone="wet"]{ --c:var(--coral); --ci:var(--coral-ink); }
+.xp-chipgroup[data-tone="hw"]{ --c:var(--amber); --ci:var(--amber-ink); }
+
+@media (max-width:900px){ .xp-cards{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (max-width:640px){
+  .xp-cards, .xp-chipgroups{ grid-template-columns:1fr; }
+  .xp-item::before{ top:16px; bottom:16px; }
+  .xp-meter{ grid-template-columns:78px minmax(0,1fr) 70px; }
+}
+@media print{ .xp-tl-scroll{ overflow:visible; } .xp-card{ break-inside:avoid; } }
 </style>
 </head>
 <body>
@@ -112,12 +206,17 @@
         Along the way I did research assistantships and industry placements.
       </p>
       <p class="xp-jump">
-        <a href="#current">Current</a><i>/</i><a href="#earlier">Earlier</a><i>/</i><a href="#industry">Industry</a><i>/</i><a href="#recognition">Awards &amp; conferences</a><i>/</i><a href="#skills">Skills</a>
+        <a href="#timeline">Timeline</a><i>/</i><a href="#current">Current</a><i>/</i><a href="#earlier">Earlier</a><i>/</i><a href="#industry">Industry</a><i>/</i><a href="#recognition">Awards &amp; conferences</a><i>/</i><a href="#skills">Skills</a>
       </p>
+
+      <div class="xp-sec xp-tl" id="timeline" hidden>
+        <h2>Timeline</h2>
+        <div id="xpTimeline" style="margin-top:20px;"></div>
+      </div>
 
       <div class="xp-sec" id="current">
         <h2>Current</h2>
-        <article class="xp-item is-now">
+        <article class="xp-item is-now" id="xp-msc" data-lane="edu">
           <div class="xp-date">2024 &ndash; present</div>
           <div>
             <h3 class="xp-role">M.Sc., Computational Medicinal Chemistry</h3>
@@ -125,7 +224,7 @@
             <p class="xp-text">Structure-based drug discovery against <em>Candida albicans</em> <strong>Als3</strong> (PDB 4LEB): library docking, DFT/HOMO&ndash;LUMO analysis, and a consensus docking framework using PharmaCoNet and AutoDock Vina, with RMSD validation in Python.</p>
           </div>
         </article>
-        <article class="xp-item is-now">
+        <article class="xp-item is-now" id="xp-msa" data-lane="res">
           <div class="xp-date">Feb 2024 &ndash; present</div>
           <div>
             <h3 class="xp-role">Research Assistant, Teaching Assistant and competition mentor</h3>
@@ -133,7 +232,7 @@
             <p class="xp-text">Experimental design and research planning, plus bioreactor fabrication, prototyping and 3D printing (including Arduino builds). Teaching assistant for bioinformatics, and mentor to students entering scientific competitions.</p>
           </div>
         </article>
-        <article class="xp-item is-now">
+        <article class="xp-item is-now" id="xp-review" data-lane="res">
           <div class="xp-date">2023 &ndash; present</div>
           <div>
             <h3 class="xp-role">Peer reviewer</h3>
@@ -145,15 +244,19 @@
 
       <div class="xp-sec" id="earlier">
         <h2>Earlier research and education</h2>
-        <article class="xp-item">
+        <article class="xp-item" id="xp-bsc" data-lane="edu">
           <div class="xp-date">Sep 2019 &ndash; Jul 2023</div>
           <div>
             <h3 class="xp-role">BSc Biotechnological Sciences (dual degree)</h3>
             <p class="xp-org">MSA University, Egypt &middot; University of Greenwich (UK)</p>
-            <p class="xp-text">Greenwich award: <strong>3.9 / 4.0, First Class Honours</strong>. MSA award: <strong>3.87 / 4.0, ranked 5th of 200</strong>. Taught in Egypt and examined to Greenwich standards.</p>
+            <p class="xp-text"><strong>First Class Honours</strong> from Greenwich, and <strong>ranked 5th of 200</strong> at MSA. Taught in Egypt and examined to Greenwich standards.</p>
+            <div class="xp-meters" role="group" aria-label="Final grades out of 4.0">
+              <div class="xp-meter" style="--v:97.5%"><span>Greenwich</span><i></i><b>3.9 / 4.0</b></div>
+              <div class="xp-meter" style="--v:96.75%"><span>MSA</span><i></i><b>3.87 / 4.0</b></div>
+            </div>
           </div>
         </article>
-        <article class="xp-item">
+        <article class="xp-item" id="xp-grad" data-lane="res">
           <div class="xp-date">2022 &ndash; 2023</div>
           <div>
             <h3 class="xp-role">Graduation research projects</h3>
@@ -166,7 +269,7 @@
             </ul>
           </div>
         </article>
-        <article class="xp-item">
+        <article class="xp-item" id="xp-ageri" data-lane="res">
           <div class="xp-date">Sep 2022 &ndash; Jan 2023</div>
           <div>
             <h3 class="xp-role">Undergraduate Research Assistant</h3>
@@ -178,31 +281,38 @@
 
       <div class="xp-sec" id="industry">
         <h2>Industry placements</h2>
-        <article class="xp-item is-small">
-          <div class="xp-date">Jul 2023</div>
-          <div><h3 class="xp-role">El-Wastani Petroleum Company &mdash; HSE intern</h3>
-          <p class="xp-text">Applied <strong>OSHA</strong> occupational safety and health standards on an active industrial site.</p></div>
-        </article>
-        <article class="xp-item is-small">
-          <div class="xp-date">Jul &ndash; Sep 2022</div>
-          <div><h3 class="xp-role">Coca-Cola &mdash; Quality Department trainee</h3>
-          <p class="xp-text">Applied <strong>GMP and GLP</strong> in production: wrote SOPs, designed a product traceability system, and monitored finished product and water treatment.</p></div>
-        </article>
-        <article class="xp-item is-small">
-          <div class="xp-date">Sep 2021</div>
-          <div><h3 class="xp-role">Nile Pharmaceutical Company &mdash; cross-department intern</h3>
-          <p class="xp-text">Training and practical sessions across R&amp;D, quality, production, supply chain and pharmacovigilance.</p></div>
-        </article>
-        <article class="xp-item is-small">
-          <div class="xp-date">Aug &ndash; Sep 2021</div>
-          <div><h3 class="xp-role">Juhayna Food Industries &mdash; R&amp;D intern</h3>
-          <p class="xp-text">Pilot-plant experiments and background research for new product development.</p></div>
-        </article>
-        <article class="xp-item is-small">
-          <div class="xp-date">Mar 2021</div>
-          <div><h3 class="xp-role">Huawei &mdash; AI for Biotechnology trainee</h3>
-          <p class="xp-text">Python and TensorFlow training on using deep learning in biotechnology. My first step into the computational side.</p></div>
-        </article>
+        <div class="xp-cards" data-lane="ind">
+          <article class="xp-card" id="xp-wastani">
+            <div class="xp-date">Jul 2023</div>
+            <h3 class="xp-role">El-Wastani Petroleum Company</h3>
+            <p class="xp-org">HSE intern</p>
+            <p class="xp-text">Applied <strong>OSHA</strong> occupational safety and health standards on an active industrial site.</p>
+          </article>
+          <article class="xp-card" id="xp-coke">
+            <div class="xp-date">Jul &ndash; Sep 2022</div>
+            <h3 class="xp-role">Coca-Cola</h3>
+            <p class="xp-org">Quality Department trainee</p>
+            <p class="xp-text">Applied <strong>GMP and GLP</strong> in production: wrote SOPs, designed a product traceability system, and monitored finished product and water treatment.</p>
+          </article>
+          <article class="xp-card" id="xp-nile">
+            <div class="xp-date">Sep 2021</div>
+            <h3 class="xp-role">Nile Pharmaceutical Company</h3>
+            <p class="xp-org">Cross-department intern</p>
+            <p class="xp-text">Training and practical sessions across R&amp;D, quality, production, supply chain and pharmacovigilance.</p>
+          </article>
+          <article class="xp-card" id="xp-juhayna">
+            <div class="xp-date">Aug &ndash; Sep 2021</div>
+            <h3 class="xp-role">Juhayna Food Industries</h3>
+            <p class="xp-org">R&amp;D intern</p>
+            <p class="xp-text">Pilot-plant experiments and background research for new product development.</p>
+          </article>
+          <article class="xp-card" id="xp-huawei">
+            <div class="xp-date">Mar 2021</div>
+            <h3 class="xp-role">Huawei</h3>
+            <p class="xp-org">AI for Biotechnology trainee</p>
+            <p class="xp-text">Python and TensorFlow training on using deep learning in biotechnology. My first step into the computational side.</p>
+          </article>
+        </div>
       </div>
 
       <div class="xp-sec" id="recognition">
@@ -237,14 +347,14 @@
 
       <div class="xp-sec" id="skills">
         <h2>Skills</h2>
-        <dl class="xp-skills" style="margin:0;">
-          <div class="xp-skill"><dt>Docking and modelling</dt><dd>AutoDock Vina, PharmaCoNet, Discovery Studio, MD simulation, ADMET</dd></div>
-          <div class="xp-skill"><dt>Quantum chemistry and cheminformatics</dt><dd>DFT, ORCA, VeloxChem, MESP, RDKit, DataWarrior, ClassyFire</dd></div>
-          <div class="xp-skill"><dt>Programming and bioinformatics</dt><dd>Python, Anaconda / Jupyter, NCBI tools, MEGA, CLUSTAL, ImageJ</dd></div>
-          <div class="xp-skill"><dt>Wet lab</dt><dd>PCR and real-time PCR, gel electrophoresis, DNA cloning, SDS-PAGE and western blotting, ELISA, microscopy, aseptic technique</dd></div>
-          <div class="xp-skill"><dt>Hardware and other</dt><dd>Arduino, 3D printing, Blender, Mendeley, Excel</dd></div>
-          <div class="xp-skill"><dt>Languages</dt><dd>Arabic (native), English (professional working proficiency)</dd></div>
-        </dl>
+        <div class="xp-chipgroups">
+          <div class="xp-chipgroup" data-tone="dock"><h3>Docking and modelling</h3><ul class="xp-chips"><li>AutoDock Vina</li><li>PharmaCoNet</li><li>Discovery Studio</li><li>MD simulation</li><li>ADMET</li></ul></div>
+          <div class="xp-chipgroup" data-tone="qc"><h3>Quantum chemistry and cheminformatics</h3><ul class="xp-chips"><li>DFT</li><li>ORCA</li><li>VeloxChem</li><li>MESP</li><li>RDKit</li><li>DataWarrior</li><li>ClassyFire</li></ul></div>
+          <div class="xp-chipgroup" data-tone="code"><h3>Programming and bioinformatics</h3><ul class="xp-chips"><li>Python</li><li>Anaconda / Jupyter</li><li>NCBI tools</li><li>MEGA</li><li>CLUSTAL</li><li>ImageJ</li></ul></div>
+          <div class="xp-chipgroup" data-tone="wet"><h3>Wet lab</h3><ul class="xp-chips"><li>PCR and real-time PCR</li><li>Gel electrophoresis</li><li>DNA cloning</li><li>SDS-PAGE and western blotting</li><li>ELISA</li><li>Microscopy</li><li>Aseptic technique</li></ul></div>
+          <div class="xp-chipgroup" data-tone="hw"><h3>Hardware and other</h3><ul class="xp-chips"><li>Arduino</li><li>3D printing</li><li>Blender</li><li>Mendeley</li><li>Excel</li></ul></div>
+          <div class="xp-chipgroup" data-tone="neutral"><h3>Languages</h3><ul class="xp-chips"><li>Arabic (native)</li><li>English (professional working proficiency)</li></ul></div>
+        </div>
       </div>
     </div>
   </section>
@@ -267,6 +377,7 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="experience.js"></script>
 <script src="bg-shapes.js"></script>
 <script src="extras.js"></script>
 </body>
