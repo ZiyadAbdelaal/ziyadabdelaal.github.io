@@ -43,7 +43,7 @@
      ===================================================== */
   var STAGES = [
     { k: 'Target', t: 'Target structure', c: 'coral',
-      b: 'Start from the crystal structure of the C. albicans Als3 adhesin (PDB 4LEB) \u2014 the shared target behind every project.',
+      b: 'Start from the crystal structure of the C. albicans Als3 adhesin (PDB 4LEB) \u2014 the shared target behind every study.',
       tools: ['PDB 4LEB', 'Als3 adhesin'] },
     { k: 'Library', t: 'Library curation & scaffolds', c: 'amber',
       b: 'Filter and group natural-product and synthetic libraries by scaffold so activity trends can be rationalized.',
@@ -71,6 +71,7 @@
     var root = $('#pipelineRoot');
     if (!root) return;
     var n = STAGES.length, active = 0, userTouched = false, hovering = false, timer = null;
+    function notify(i) { window.dispatchEvent(new CustomEvent('pl:select', { detail: { i: i } })); }
 
     var track = el('div', 'pl-track');
     track.setAttribute('role', 'tablist');
@@ -82,7 +83,7 @@
       b.style.setProperty('--c', 'var(--' + s.c + '-ink)');
       b.appendChild(el('span', 'pl-dot', String(i + 1)));
       b.appendChild(el('span', 'pl-name', s.k));
-      b.addEventListener('click', function () { userTouched = true; stopAuto(); set(i); });
+      b.addEventListener('click', function () { userTouched = true; stopAuto(); set(i); notify(i); });
       track.appendChild(b);
       return b;
     });
@@ -90,7 +91,7 @@
       var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
       if (!d) return;
       e.preventDefault(); userTouched = true; stopAuto();
-      set((active + d + n) % n); steps[active].focus();
+      set((active + d + n) % n); steps[active].focus(); notify(active);
     });
 
     var canvas = el('canvas', 'pl-flow');
@@ -124,7 +125,7 @@
         var r = el('p', 'pl-result');
         r.appendChild(el('span', 'pl-result-k', 'Result \u00b7 '));
         r.appendChild(document.createTextNode(s.result + ' '));
-        var a = el('a', null, 'See the paper \u2192'); a.href = 'publications.html';
+        var a = el('a', null, 'See the paper \u2192'); a.href = 'research.html#publications';
         r.appendChild(a);
         detail.appendChild(r);
       }
@@ -157,6 +158,14 @@
       return STAGES.map(function (s) { return getComputedStyle(document.documentElement).getPropertyValue('--' + s.c + '-ink').trim() || '#4fd1b5'; });
     });
     set(0);
+    window.PipelineAPI = {
+      select: function (i) { userTouched = true; stopAuto(); set(i); },
+      mark: function (arr) {
+        if (arr) { userTouched = true; stopAuto(); }
+        steps.forEach(function (b, k) { b.classList.toggle('is-used', !!arr && arr.indexOf(k) > -1); });
+        root.classList.toggle('is-marking', !!arr);
+      }
+    };
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {

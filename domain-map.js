@@ -240,7 +240,31 @@
     link.classed('is-on', function (l) { return l.source === d || l.target === d; });
     renderDetail(d);
   }
-  function refresh() { setActive(hovered || selected); }
+  var ext = null;   // external focus: { ids: [...], label: '...' }
+  function refresh() {
+    var d = hovered || selected;
+    if (d) setActive(d);
+    else if (ext) applyExt();
+    else setActive(null);
+  }
+  function applyExt() {
+    active = null;
+    svg.classed('is-focus', true);
+    node.classed('is-on', function (n) { return ext.ids.indexOf(n.id) > -1; });
+    link.classed('is-on', function (l) { return ext.ids.indexOf(l.source.id) > -1 && ext.ids.indexOf(l.target.id) > -1; });
+    tooltip.classList.add('has-detail');
+    tooltip.innerHTML = '';
+    var h = document.createElement('strong'); h.textContent = ext.label;
+    var p = document.createElement('p'); p.textContent = 'Highlighted on the map: ' + ext.ids.join(', ') + '.';
+    tooltip.appendChild(h); tooltip.appendChild(p);
+  }
+  function emitSelect() {
+    container.dispatchEvent(new CustomEvent('dm:select', { bubbles: true, detail: { id: selected ? selected.id : null } }));
+  }
+  window.DomainMap = {
+    focus: function (ids, label) { ext = ids && ids.length ? { ids: ids, label: label || 'Focus' } : null; selected = null; hovered = null; refresh(); },
+    clear: function () { ext = null; selected = null; hovered = null; refresh(); }
+  };
 
   function renderDefault() {
     tooltip.classList.remove('has-detail');
@@ -278,19 +302,19 @@
     .on('click', function (event, d) {
       if (event.defaultPrevented) return;      // a drag, not a click
       selected = (selected === d) ? null : d;
-      hovered = null; refresh();
+      hovered = null; ext = null; refresh(); emitSelect();
     })
     .on('keydown', function (event, d) {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
-        selected = (selected === d) ? null : d; refresh();
+        selected = (selected === d) ? null : d; ext = null; refresh(); emitSelect();
       } else if (event.key === 'Escape') {
-        selected = null; hovered = null; refresh();
+        selected = null; hovered = null; refresh(); emitSelect();
       }
     });
 
   svg.on('click', function (event) {
-    if (event.target === svg.node()) { selected = null; hovered = null; refresh(); }
+    if (event.target === svg.node()) { selected = null; hovered = null; refresh(); emitSelect(); }
   });
 
   /* ---------- drag ---------- */
@@ -316,7 +340,7 @@
   var resetBtn = document.getElementById('domainMapReset');
   if (resetBtn) {
     resetBtn.addEventListener('click', function () {
-      selected = null; hovered = null; refresh();
+      selected = null; hovered = null; ext = null; refresh();
       seed();
       simulation.alpha(1).restart();
     });
