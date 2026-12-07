@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ziyad Abdelaal — Computational Medicinal Chemistry</title>
+<title>Ziyad Abdelaal — About</title>
 <meta name="description" content="Ziyad Abdelaal — M.Sc. student in computational medicinal chemistry &amp; drug design, working on C. albicans Als3 as an antifungal target.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ziyad Abdelaal — Computational Medicinal Chemistry">
@@ -193,6 +193,13 @@
 .wmap-stop .wmap-ring{ transform-box:fill-box; transform-origin:center; transition:transform .25s ease; }
 .wmap-stop:hover .wmap-ring, .wmap-stop:focus-visible .wmap-ring, .wmap-stop.is-active .wmap-ring{ transform:scale(1.35); }
 
+
+/* --- About page: story --- */
+.story-grid{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(28px,5vw,72px); align-items:start; }
+.story-lead{ position:sticky; top:96px; margin:0; font-family:'Manrope','Inter',sans-serif; font-weight:700; font-size:clamp(1.45rem,2.5vw,2.1rem); line-height:1.32; color:var(--text); }
+.story-block h3{ margin:0 0 6px; font-size:.98rem; color:var(--teal-ink); }
+.story-block p{ margin:0 0 26px; font-size:1.03rem; line-height:1.75; color:var(--text); max-width:64ch; }
+@media (max-width:820px){ .story-grid{ grid-template-columns:1fr; } .story-lead{ position:static; } }
 </style>
 </head>
 <body>
@@ -208,6 +215,7 @@
     </a>
     <div class="nav-menu">
     <ul class="navlinks" id="navLinks">
+      <li><a href="index.html">About</a></li>
       <li><a href="research.html">Research</a></li>
       <li><a href="experience.html">Experience</a></li>
     </ul>
@@ -216,48 +224,11 @@
         <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.2" y1="4.2" x2="6.3" y2="6.3"></line><line x1="17.7" y1="17.7" x2="19.8" y2="19.8"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.2" y1="19.8" x2="6.3" y2="17.7"></line><line x1="17.7" y1="6.3" x2="19.8" y2="4.2"></line></svg>
         <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg>
       </button>
-      <button class="about-pill" id="aboutBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 1 5 5c0 2-1.5 3.2-2.2 4.1-.5.6-.8 1.1-.8 1.9v.5h-4v-.5c0-1 .3-1.6.9-2.3.8-1 2.1-2 2.1-3.7a3 3 0 0 0-6 0H4a5 5 0 0 1 5-5z"></path><circle cx="12" cy="19" r="1"></circle></svg>My Story</button><button class="navtoggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      <button class="navtoggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
     </div>
     </div>
   </div>
 </nav>
-
-<div class="about-modal-backdrop" id="aboutModalBackdrop" hidden>
-  <div class="about-modal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
-    <div class="about-modal-head">
-      <h3 id="aboutModalTitle"><span class="about-modal-icon">&#128100;</span> My Story</h3>
-      <button class="about-modal-close" id="aboutModalClose" aria-label="Close">&times;</button>
-    </div>
-    <div class="about-modal-body">
-      <p>
-        I am a <strong>Master's student in computational medicinal chemistry</strong>, working at the
-        intersection of medicinal chemistry and structure-based drug design. My research centres on
-        <strong><em>Candida albicans</em> Als3</strong> (PDB: 4LEB), a cell-surface adhesin involved in
-        biofilm formation, as a target for new antifungal and antibiofilm agents. Across two manuscripts
-        I have combined large-scale molecular docking, DFT/HOMO&ndash;LUMO analysis, scaffold
-        classification, and a dual-engine consensus docking framework (PharmaCoNet + AutoDock Vina) to
-        screen, validate, and rationalise candidate compounds against this target.
-      </p>
-      <p>
-        My undergraduate training was at <strong>MSA University</strong> in 6th of October City, Egypt,
-        on a programme <strong>validated by the University of Greenwich</strong>. The work was examined
-        to Greenwich standards and moderated by Greenwich academics, so I hold a
-        <strong>British BSc (Hons)</strong> in addition to the Egyptian degree, awarded with First Class
-        Honours. Every exam was sat in Egypt &mdash; the degree is genuinely British, the four years were
-        genuinely Egyptian, and I think that combination says something useful about how I learned to
-        work: to an external standard, without the external address.
-      </p>
-      <p>
-        I am currently pursuing my M.Sc. in the <strong>Department of Chemical Engineering at Yeungnam
-        University</strong>, South Korea, funded by the <strong>Global Korea Scholarship (GKS)</strong>.
-        I also serve as a peer reviewer, most recently for an <em>A. baumannii</em> docking manuscript,
-        and I am preparing to apply for a <strong>DPhil in bioinformatics or synthetic biology at the
-        University of Oxford</strong>.
-      </p>
-      <a href="#journey" class="about-modal-journey-link" id="aboutModalJourneyLink">See the full journey, plotted by coordinates &rarr;</a>
-    </div>
-  </div>
-</div>
 
 <main id="main">
   <header class="hero" id="top">
@@ -473,37 +444,22 @@
     </div>
   </div>
 
-  <section id="selected-pubs" style="padding-top:44px;">
+    <section id="story" class="story" style="padding-top:48px;">
     <div class="wrap">
-      <div class="sp-head">
-        <div>
-          <div class="eyebrow">Publications</div>
-          <h2 class="section-title" style="margin-bottom:0;">Selected publications</h2>
+      <div class="eyebrow">My story</div>
+      <div class="story-grid">
+        <p class="story-lead">I work where medicinal chemistry meets computation, looking for new ways to stop a fungus from sticking to us.</p>
+        <div class="story-body">
+          <div class="story-block"><h3>What I research</h3><p>I am a <strong>Master's student in computational medicinal chemistry</strong>, working at the intersection of medicinal chemistry and structure-based drug design. My research centres on <strong><em>Candida albicans</em> Als3</strong> (PDB: 4LEB), a cell-surface adhesin involved in biofilm formation, as a target for new antifungal and antibiofilm agents. Across two manuscripts I have combined large-scale molecular docking, DFT/HOMO&ndash;LUMO analysis, scaffold classification, and a dual-engine consensus docking framework (PharmaCoNet + AutoDock Vina) to screen, validate, and rationalise candidate compounds against this target.</p></div>
+          <div class="story-block"><h3>Where I trained</h3><p>My undergraduate training was at <strong>MSA University</strong> in 6th of October City, Egypt, on a programme <strong>validated by the University of Greenwich</strong>. The work was examined to Greenwich standards and moderated by Greenwich academics, so I hold a <strong>British BSc (Hons)</strong> in addition to the Egyptian degree, awarded with First Class Honours. Every exam was sat in Egypt &mdash; the degree is genuinely British, the four years were genuinely Egyptian, and I think that combination says something useful about how I learned to work: to an external standard, without the external address.</p></div>
+          <div class="story-block"><h3>Where I am now, and next</h3><p>I am currently pursuing my M.Sc. in the <strong>Department of Chemical Engineering at Yeungnam University</strong>, South Korea, funded by the <strong>Global Korea Scholarship (GKS)</strong>. I also serve as a peer reviewer, most recently for an <em>A. baumannii</em> docking manuscript, and I am preparing to apply for a <strong>DPhil in bioinformatics or synthetic biology at the University of Oxford</strong>.</p></div>
+          <button class="btn btn-ghost" id="storyJourney" type="button">See my journey on the map &rarr;</button>
         </div>
-        <a class="sp-all" href="research.html#publications">All publications &rarr;</a>
-      </div>
-      <div class="sp-grid">
-        <article class="sp-card" style="--c:var(--teal-ink)">
-          <div class="sp-badges"><span class="sp-badge">Published &middot; Mar 2026</span><span class="sp-badge sp-lead">&#9733; First author</span></div>
-          <div class="sp-venue">Molecular Diversity, 30, 6221&ndash;6237</div>
-          <h3>Targeting Als3 adhesin of clinically relevant <em>Candida</em> species using natural carotenoids: an in-silico study</h3>
-          <div class="sp-authors"><strong>Z Abdelaal</strong>, BR Boya, JH Lee, J Lee</div>
-          <blockquote class="sp-quote">Mangicrocin bound Als3 more than twice as tightly as the reference inhibitor rutin &mdash; and kept that edge across five different <em>Candida</em> species.</blockquote>
-          <div class="sp-links"><a href="https://link.springer.com/article/10.1007/s11030-026-11525-2" target="_blank" rel="noopener">Read paper &#8599;</a><a href="research.html#publications">Abstract &amp; cite</a></div>
-        </article>
-        <article class="sp-card" style="--c:var(--amber-ink)">
-          <div class="sp-badges"><span class="sp-badge">Published &middot; Aug 2026</span><span class="sp-badge sp-oa">Open Access</span></div>
-          <div class="sp-venue">International Journal of Molecular Sciences, 27(17), 7528</div>
-          <h3>Antibiofilm and Anti-Hyphal Activities of Halogenated Benzophenones Against Azole-Resistant <em>Candida albicans</em></h3>
-          <div class="sp-authors">J Jo, <strong>Z Abdelaal</strong>, YG Kim, JH Lee, J Lee</div>
-          <blockquote class="sp-quote">10 &micro;g/mL of decafluorobenzophenone cut biofilm mass to about 1&ndash;2% of control &mdash; and a 36-fold drop in ALS3 expression pointed straight at the mechanism.</blockquote>
-          <div class="sp-links"><a href="https://www.mdpi.com/1422-0067/27/17/7528" target="_blank" rel="noopener">Read paper &#8599;</a><a href="research.html#publications">Abstract &amp; cite</a></div>
-        </article>
       </div>
     </div>
   </section>
 
-  <section id="highlights" style="padding-top:40px;">
+<section id="highlights" style="padding-top:40px;">
     <div class="wrap">
       <div class="eyebrow">Research</div>
       <h2 class="section-title">What I work on</h2>
@@ -525,30 +481,6 @@
             </div>
           </div>
       <p style="margin-top:24px;"><a href="research.html#scope" style="color:var(--navy); text-decoration:underline; font-weight:600;">Research scope, methods &amp; all publications &rarr;</a></p>
-    </div>
-  </section>
-
-  <section id="updates">
-    <div class="wrap">
-      <div class="eyebrow">Updates</div>
-      <div class="timeline">
-        <div class="tl-item" style="--dot-color:var(--sky); --dot-color-ink:var(--sky-ink)">
-          <div class="tl-date">2026</div>
-          <div class="tl-text">Built a dual-engine consensus docking framework (PharmaCoNet + AutoDock Vina) to satisfy a reviewer's validation request on the Als3 consensus-docking manuscript, now under revision.</div>
-        </div>
-        <div class="tl-item" style="--dot-color:var(--amber); --dot-color-ink:var(--amber-ink)">
-          <div class="tl-date">2026</div>
-          <div class="tl-text">Second-author paper published in the <strong>International Journal of Molecular Sciences</strong>, on antibiofilm and anti-hyphal activity against azole-resistant <em>C. albicans</em>.</div>
-        </div>
-        <div class="tl-item" style="--dot-color:var(--teal); --dot-color-ink:var(--teal-ink)">
-          <div class="tl-date">2026</div>
-          <div class="tl-text">First-author paper published in <strong>Molecular Diversity</strong>, screening natural carotenoids against <em>C. albicans</em> Als3 (PDB 4LEB) and identifying <strong>mangicrocin</strong> as a top hit.</div>
-        </div>
-        <div class="tl-item" style="--dot-color:var(--text-dim); --dot-color-ink:var(--text-dim)">
-          <div class="tl-date">2024</div>
-          <div class="tl-text">Began M.Sc. studies in the Department of Chemical Engineering at Yeungnam University, South Korea, funded by the Global Korea Scholarship (GKS).</div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -664,6 +596,60 @@
     </div>
   </section>
 
+  <section id="selected-pubs" style="padding-top:44px;">
+    <div class="wrap">
+      <div class="sp-head">
+        <div>
+          <div class="eyebrow">Publications</div>
+          <h2 class="section-title" style="margin-bottom:0;">Selected publications</h2>
+        </div>
+        <a class="sp-all" href="research.html#publications">All publications &rarr;</a>
+      </div>
+      <div class="sp-grid">
+        <article class="sp-card" style="--c:var(--teal-ink)">
+          <div class="sp-badges"><span class="sp-badge">Published &middot; Mar 2026</span><span class="sp-badge sp-lead">&#9733; First author</span></div>
+          <div class="sp-venue">Molecular Diversity, 30, 6221&ndash;6237</div>
+          <h3>Targeting Als3 adhesin of clinically relevant <em>Candida</em> species using natural carotenoids: an in-silico study</h3>
+          <div class="sp-authors"><strong>Z Abdelaal</strong>, BR Boya, JH Lee, J Lee</div>
+          <blockquote class="sp-quote">Mangicrocin bound Als3 more than twice as tightly as the reference inhibitor rutin &mdash; and kept that edge across five different <em>Candida</em> species.</blockquote>
+          <div class="sp-links"><a href="https://link.springer.com/article/10.1007/s11030-026-11525-2" target="_blank" rel="noopener">Read paper &#8599;</a><a href="research.html#publications">Abstract &amp; cite</a></div>
+        </article>
+        <article class="sp-card" style="--c:var(--amber-ink)">
+          <div class="sp-badges"><span class="sp-badge">Published &middot; Aug 2026</span><span class="sp-badge sp-oa">Open Access</span></div>
+          <div class="sp-venue">International Journal of Molecular Sciences, 27(17), 7528</div>
+          <h3>Antibiofilm and Anti-Hyphal Activities of Halogenated Benzophenones Against Azole-Resistant <em>Candida albicans</em></h3>
+          <div class="sp-authors">J Jo, <strong>Z Abdelaal</strong>, YG Kim, JH Lee, J Lee</div>
+          <blockquote class="sp-quote">10 &micro;g/mL of decafluorobenzophenone cut biofilm mass to about 1&ndash;2% of control &mdash; and a 36-fold drop in ALS3 expression pointed straight at the mechanism.</blockquote>
+          <div class="sp-links"><a href="https://www.mdpi.com/1422-0067/27/17/7528" target="_blank" rel="noopener">Read paper &#8599;</a><a href="research.html#publications">Abstract &amp; cite</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="updates">
+    <div class="wrap">
+      <div class="eyebrow">Updates</div>
+      <div class="timeline">
+        <div class="tl-item" style="--dot-color:var(--sky); --dot-color-ink:var(--sky-ink)">
+          <div class="tl-date">2026</div>
+          <div class="tl-text">Built a dual-engine consensus docking framework (PharmaCoNet + AutoDock Vina) to satisfy a reviewer's validation request on the Als3 consensus-docking manuscript, now under revision.</div>
+        </div>
+        <div class="tl-item" style="--dot-color:var(--amber); --dot-color-ink:var(--amber-ink)">
+          <div class="tl-date">2026</div>
+          <div class="tl-text">Second-author paper published in the <strong>International Journal of Molecular Sciences</strong>, on antibiofilm and anti-hyphal activity against azole-resistant <em>C. albicans</em>.</div>
+        </div>
+        <div class="tl-item" style="--dot-color:var(--teal); --dot-color-ink:var(--teal-ink)">
+          <div class="tl-date">2026</div>
+          <div class="tl-text">First-author paper published in <strong>Molecular Diversity</strong>, screening natural carotenoids against <em>C. albicans</em> Als3 (PDB 4LEB) and identifying <strong>mangicrocin</strong> as a top hit.</div>
+        </div>
+        <div class="tl-item" style="--dot-color:var(--text-dim); --dot-color-ink:var(--text-dim)">
+          <div class="tl-date">2024</div>
+          <div class="tl-text">Began M.Sc. studies in the Department of Chemical Engineering at Yeungnam University, South Korea, funded by the Global Korea Scholarship (GKS).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -683,5 +669,11 @@
 <script src="bg-shapes.js"></script>
 <script src="extras.js"></script>
 
+<script>
+(function () {
+  var b = document.getElementById('storyJourney'), g = document.getElementById('journeyOpenBtn');
+  if (b && g) b.addEventListener('click', function () { g.click(); });
+})();
+</script>
 </body>
 </html>
